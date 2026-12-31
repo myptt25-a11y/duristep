@@ -1,0 +1,601 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DuriStep Store</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="DuriStep: biodegradable deodorizing insoles pressed from durian husk fiber and activated charcoal. Demo store for a hypothetical brand, created for the E-commerce course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky shop header, hero with insole illustration, filterable product grid, story, reviews, FAQ, footer; cart drawer, checkout, account and chat as overlays */
+:root{
+  --bg:#f3f6ef; --surface:#ffffff; --surface2:#e6eee2; --fg:#1b2a20; --mut:#52645a; --line:#d3ddcf;
+  --brand:#2c5a38; --brand-ink:#ffffff; --sun:#e6c447; --sun-ink:#2a2300; --danger:#b3261e; --ok:#1f7a3d;
+  --shadow:0 10px 30px rgba(20,40,25,.14);
+  --font-d:'Bricolage Grotesque','DM Sans',system-ui,sans-serif; --font-b:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101a14; --surface:#18251d; --surface2:#213328; --fg:#e8f0e6; --mut:#a2b5a8; --line:#2c4034;
+  --brand:#7fc08f; --brand-ink:#0d1a11; --sun:#e6c447; --sun-ink:#2a2300; --danger:#ff8a80; --ok:#7fd69a;
+  --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101a14; --surface:#18251d; --surface2:#213328; --fg:#e8f0e6; --mut:#a2b5a8; --line:#2c4034;
+  --brand:#7fc08f; --brand-ink:#0d1a11; --sun:#e6c447; --sun-ink:#2a2300; --danger:#ff8a80; --ok:#7fd69a;
+  --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font-b);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
+h1,h2,h3{font-family:var(--font-d);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);padding:11px 22px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+.btn.sm{padding:6px 14px;min-height:36px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:999px;font-size:14px;min-height:36px}
+.chip[aria-pressed="true"],.chip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+
+/* header */
+.promo{background:var(--brand);color:var(--brand-ink);font-size:14px;text-align:center;padding:8px 0}
+.promo .wrap{padding-top:0}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-d);text-decoration:none}
+.logo svg{width:46px;height:46px;flex:none}
+.wm{display:flex;flex-direction:column;gap:3px}
+.wm .n{font-size:26px;line-height:1;letter-spacing:-.01em}
+.wm b{font-weight:800;color:var(--brand)}
+.wm em{font-style:normal;font-weight:500;color:var(--fg)}
+.wm small{font-family:var(--font-b);font-weight:700;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.logo.foot .wm b,.logo.foot .wm em{color:#fff}.logo.foot .wm small{color:#9fb5a3}
+.search{flex:1;display:flex;min-width:0;border:2px solid var(--brand);border-radius:999px;overflow:hidden;background:var(--bg)}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:9px 16px;outline:none}
+.search button{border:0;background:var(--brand);color:var(--brand-ink);padding:0 18px;font-weight:700}
+.actions{display:flex;gap:4px;align-items:center}
+.ibtn{position:relative;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 10px;border-radius:12px;font-size:12px;color:var(--fg);min-height:44px;min-width:44px;justify-content:center}
+.ibtn:hover{background:var(--surface2)}
+.ibtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cnt{position:absolute;top:2px;right:4px;background:var(--sun);color:var(--sun-ink);font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.cnt:empty,.cnt[data-n="0"]{display:none}
+nav.main{border-top:1px solid var(--line)}
+nav.main .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.main a{padding:10px 14px;text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap}
+nav.main a:hover{color:var(--brand)}
+
+/* hero */
+.hero{background:linear-gradient(120deg,var(--surface2),color-mix(in srgb,var(--sun) 18%,var(--bg)))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-block:56px}
+.tag{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700;color:var(--brand);margin-bottom:16px}
+.hero h1{font-size:clamp(40px,6vw,68px);color:var(--brand);font-weight:800}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:48ch;margin:16px 0 24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .art{display:flex;justify-content:center}
+.hero .art svg{width:100%;max-width:440px;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.18))}
+.trust{background:var(--surface);border-block:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;font-weight:700;font-size:15px;color:var(--brand)}
+.trust li{display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+
+section.block{padding-block:56px}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font-size:clamp(28px,4vw,40px);color:var(--brand)}
+.sec-h p{color:var(--mut);max-width:56ch}
+
+/* shop */
+.shop{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:start}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:16px;position:sticky;top:150px}
+.filters h3{font-size:16px;margin-bottom:8px;font-family:var(--font-b);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fbar{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{position:relative;background:var(--surface2);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;border:0;width:100%;padding:0}
+.card .im svg{width:62%;height:auto}
+.card .badge{position:absolute;left:10px;top:10px;background:var(--sun);color:var(--sun-ink);font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.heart svg{width:20px;height:20px;stroke:var(--fg);fill:none;stroke-width:2}
+.heart[aria-pressed="true"] svg{fill:var(--danger);stroke:var(--danger)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:19px}
+.card .meta{font-size:14px;color:var(--mut)}
+.price{font-family:var(--font-d);font-weight:800;font-size:22px;color:var(--brand);font-variant-numeric:tabular-nums}
+.card .row{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px}
+.empty{padding:40px;text-align:center;color:var(--mut);background:var(--surface);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+
+/* story */
+.story{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{content:"Step " counter(s);display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.steps h3{font-size:21px;margin-bottom:8px;color:var(--brand)}
+.steps p{color:var(--mut)}
+.compare{margin-top:28px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:14px}
+tr:last-child td{border-bottom:0}
+
+/* product detail text */
+.more{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.more h3{font-family:var(--font-b);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-top:6px}
+.more p{color:var(--fg);font-size:15px}
+.more .fine{color:var(--mut);font-size:13px;margin-top:6px}
+/* why, proof */
+.why{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;display:grid;gap:10px}
+.why h3{font-size:21px;color:var(--brand)}
+.why p{color:var(--mut)}
+.sample{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:2px 10px}
+.proof{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.proof ul{margin:6px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
+/* reviews, faq */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.stars{color:var(--sun);letter-spacing:2px;filter:drop-shadow(0 0 1px rgba(0,0,0,.5))}
+.review small{color:var(--mut)}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--mut);margin-top:8px}
+.news{background:var(--brand);color:var(--brand-ink)}
+.news .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:36px}
+.news h2{font-size:28px}
+.news form{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:260px;max-width:460px}
+.news input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 18px;background:#fff;color:#1b2a20}
+footer.site{background:#10281a;color:#d5e3d6;padding-block:36px 28px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{margin:0 0 8px;color:#fff;font-size:15px}
+footer p,footer li{font-size:14px;color:#c1d3c4}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer .fine{margin-top:24px;padding-top:16px;border-top:1px solid #2c4a37;font-size:13px;color:#9fb5a3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(10,20,14,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);width:100%;max-width:760px;max-height:calc(100% - 8px);overflow:auto;position:relative}
+.modal.narrow{max-width:460px}
+.modal .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface2);font-size:20px;line-height:1;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd .pi{background:var(--surface2);display:flex;align-items:center;justify-content:center;padding:24px;min-height:260px}
+.pd .pi svg{width:90%;height:auto}
+.pd .pt{padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.pd h2{font-size:28px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{border:0;background:transparent;width:36px;height:36px;font-size:18px}
+.qty span{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.mk{display:flex;gap:6px;flex-wrap:wrap}
+.mk span{font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:3px 8px}
+.pad{padding:26px 24px}
+.pad h2{font-size:26px;margin-bottom:6px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label,.legend{font-size:14px;font-weight:700}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.err{color:var(--danger);font-size:13px;min-height:1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts{display:grid;gap:8px;margin-bottom:14px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.opt input{margin-top:4px}
+.opt:has(input:checked){border-color:var(--brand);background:var(--surface2)}
+.opt small{display:block;color:var(--mut)}
+.sum{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.sum .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
+.sum .t{font-weight:800;font-size:18px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:90;box-shadow:var(--shadow);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer h2{font-size:22px}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .th{background:var(--surface2);border-radius:10px;display:flex;align-items:center;justify-content:center;height:56px}
+.line .th svg{width:80%;height:auto}
+.line b{display:block}
+.line small{color:var(--mut)}
+.line .rm{border:0;background:transparent;color:var(--danger);font-size:13px;text-decoration:underline;padding:4px 0}
+.drawer footer{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.bar-ship{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-ship i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.ok-box{text-align:center;padding:36px 24px}
+.ok-box .tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.orders{display:grid;gap:8px;margin-top:10px}
+.orders div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:14px}
+
+/* chat + toast */
+.chatbtn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--sun);color:var(--sun-ink);border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:var(--shadow);min-height:48px}
+.chat{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100% - 32px));max-height:min(520px,70%);background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);z-index:75;display:flex;flex-direction:column;overflow:hidden}
+.chat header{background:var(--brand);color:var(--brand-ink);padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat header button{background:transparent;border:0;color:inherit;font-size:20px}
+.msgs{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:8px;flex:1;min-height:160px}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14px}
+.m.b{background:var(--surface2);align-self:flex-start}
+.m.u{background:var(--brand);color:var(--brand-ink);align-self:flex-end}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chat form{display:flex;border-top:1px solid var(--line)}
+.chat form input{flex:1;border:0;padding:12px;background:transparent;min-width:0;outline:none}
+.chat form button{border:0;background:transparent;color:var(--brand);font-weight:700;padding:0 16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:#10281a;color:#fff;padding:10px 18px;border-radius:999px;z-index:120;font-size:14px;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-block:36px}
+  .hero .art{order:-1}
+  .hero .art svg{max-width:260px}
+  .shop{grid-template-columns:1fr}
+  .filters{position:static;display:none}
+  .filters.open{display:flex}
+  .fbar{display:flex;gap:8px;margin-bottom:12px}
+  .steps,.reviews{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .trust ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .bar{flex-wrap:wrap;gap:8px 12px}
+  .search{order:3;flex-basis:100%}
+  .actions{margin-left:auto}
+  .logo svg{width:40px;height:40px}.wm .n{font-size:22px}.wm small{font-size:8px}
+  .ibtn span.t{display:none}
+  .pd{grid-template-columns:1fr}
+  .pd .pi{min-height:180px}
+  .two{grid-template-columns:1fr}
+  .scrim{align-items:flex-end;padding:0}
+  .modal{border-radius:20px 20px 0 0;max-height:92%}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<div class="promo"><div class="wrap">Free shipping on orders over 199,000đ · Demo store for a hypothetical brand, no real payments are taken</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="DuriStep home"><svg viewBox="0 0 64 64" aria-hidden="true">
+<path d="M28.36 12.33 L32.00 4.50 L35.64 12.33 A20.0 20.0 0 0 1 38.68 13.15 L38.68 13.15 L45.75 8.18 L44.99 16.79 A20.0 20.0 0 0 1 47.21 19.01 L47.21 19.01 L55.82 18.25 L50.85 25.32 A20.0 20.0 0 0 1 51.67 28.36 L51.67 28.36 L59.50 32.00 L51.67 35.64 A20.0 20.0 0 0 1 50.85 38.68 L50.85 38.68 L55.82 45.75 L47.21 44.99 A20.0 20.0 0 0 1 44.99 47.21 L44.99 47.21 L45.75 55.82 L38.68 50.85 A20.0 20.0 0 0 1 35.64 51.67 L35.64 51.67 L32.00 59.50 L28.36 51.67 A20.0 20.0 0 0 1 25.32 50.85 L25.32 50.85 L18.25 55.82 L19.01 47.21 A20.0 20.0 0 0 1 16.79 44.99 L16.79 44.99 L8.18 45.75 L13.15 38.68 A20.0 20.0 0 0 1 12.33 35.64 L12.33 35.64 L4.50 32.00 L12.33 28.36 A20.0 20.0 0 0 1 13.15 25.32 L13.15 25.32 L8.18 18.25 L16.79 19.01 A20.0 20.0 0 0 1 19.01 16.79 L19.01 16.79 L18.25 8.18 L25.32 13.15 A20.0 20.0 0 0 1 28.36 12.33Z" fill="#8DA848" stroke="#4F6B2A" stroke-width="1.3" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="16.8" fill="#F6E9A8"/>
+<circle cx="32" cy="32" r="16.8" fill="none" stroke="#C9B24A" stroke-width=".8" stroke-dasharray="1.6 2.2"/>
+<g transform="translate(29.500 33.500) rotate(-16)"><path d="M0 -15 C6.800 -15 8.600 -9 7.800 -3.500 C7 1 4.600 3.200 4.800 8 C5 12.500 3.600 15 0 15 C-3.600 15 -5.200 12.500 -5 8 C-4.800 3.500 -7 1 -7.800 -3.500 C-8.800 -9 -6.800 -15 0 -15Z" fill="#1F4A2C"/>
+<g fill="#F6E9A8" opacity=".6"><circle cx="-2.400" cy="-8" r="1"/><circle cx="2.200" cy="-6" r="1"/><circle cx="-.8" cy="-2" r="1"/><circle cx="2.400" cy="1" r="1"/><circle cx="-1.400" cy="6" r="1"/><circle cx="1.400" cy="9" r="1"/></g></g>
+<path d="M37 23 C40.500 15 48 11.500 54.500 12.500 C54.500 19.500 48.500 26.500 38.500 27.500 Z" fill="#3F8F3A" stroke="#F6E9A8" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M39.500 25.800 C45 21.500 49.500 17.500 52.500 14.500" fill="none" stroke="#F6E9A8" stroke-width="1" stroke-linecap="round"/>
+</svg><span class="wm"><span class="n"><b>Duri</b><em>Step</em></span><small>Every step, greener</small></span></a>
+    <form class="search" id="hsearch" role="search">
+      <label class="sr" for="q">Search insoles</label>
+      <input id="q" type="search" placeholder="Search insoles, e.g. sports, leather, sneaker" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="actions">
+      <button class="ibtn" data-action="open-account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg><span class="t" id="acctLabel">Log in</span></button>
+      <button class="ibtn" data-action="show-wish" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.700 3.700 4.500 7 4.500c2 0 3.400 1.100 5 3 1.600-1.900 3-3 5-3 3.300 0 5.300 3.200 4.200 6.600-1.700 4.800-9.200 9.400-9.200 9.400z"/></svg><span class="t">Wishlist</span><b class="cnt" id="wishCnt" data-n="0"></b></button>
+      <button class="ibtn" data-action="open-cart" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M3 4h2.500l2.200 11h10.300l2-8H7"/><circle cx="9.500" cy="19.500" r="1.500"/><circle cx="17" cy="19.500" r="1.500"/></svg><span class="t">Cart</span><b class="cnt" id="cartCnt" data-n="0"></b></button>
+      <button class="ibtn" id="themeBtn" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><span class="t">Theme</span></button>
+    </div>
+  </div>
+  <nav class="main" aria-label="Main"><div class="wrap">
+    <a href="#shop">Products</a><a href="#story">Green story</a><a href="#reviews">Reviews</a><a href="#faq">Help &amp; returns</a><a href="#contact">Contact</a>
+  </div></nav>
+</header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="tag">Made from durian husk</span>
+      <h1>Every step, greener.</h1>
+      <p class="lead">Biodegradable insoles pressed from durian husk fiber and activated charcoal. They absorb sweat, neutralize shoe odor, and replace foam and plastic insoles.</p>
+      <div class="cta"><a class="btn sun" href="#shop">Shop insoles</a><a class="btn ghost" href="#story">Our green story</a></div>
+    </div>
+    <div class="art" id="heroArt" aria-hidden="true"></div>
+  </div></section>
+
+  <div class="trust"><div class="wrap"><ul>
+    <li>Biodegradable materials</li><li>Activated charcoal core</li><li>Sweat-absorbing fiber</li><li>30-day returns</li>
+  </ul></div></div>
+
+  <section class="block" id="shop"><div class="wrap">
+    <div class="sec-h"><div><h2>Shop insoles</h2><p>Choose by shoe type and size. Every pair can be trimmed to fit along the printed lines.</p></div>
+      <label class="field" style="margin:0;min-width:200px"><span class="legend">Sort by</span>
+        <select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option></select></label>
+    </div>
+    <div class="fbar"><button class="btn ghost sm" id="fToggle" aria-expanded="false" aria-controls="filters">Filters</button><span id="resCnt2" class="note" style="margin:0;align-self:center"></span></div>
+    <div class="shop">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div><h3>Shoe type</h3><div class="chips" id="fType"></div></div>
+        <div><h3>Size</h3><div class="chips" id="fSize"></div></div>
+        <div><h3>Price</h3><div class="chips" id="fPrice"></div></div>
+        <div><button class="chip" id="fWish" aria-pressed="false">Wishlist only</button></div>
+        <button class="btn ghost sm" id="fReset">Clear filters</button>
+      </aside>
+      <div>
+        <p class="note" id="resCnt" style="margin:0 0 12px" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block story" id="story"><div class="wrap">
+    <div class="sec-h"><div><h2>Our green story</h2><p>Durian husk is the largest part of the fruit by weight and usually ends up as waste. DuriStep turns it into something people wear every day.</p></div></div>
+    <div class="why"><h3>Why do shoes smell?</h3>
+      <p>Feet sweat inside closed shoes all day. Bacteria feed on the damp insole, and the smell stays in it. Spray covers the smell for a while, but it does not take up the sweat, and foam insoles end up in landfill.</p>
+      <p>DuriStep is designed to deal with the cause: the husk fiber absorbs sweat and the activated charcoal layer absorbs odor. We will publish our test results before we make stronger claims.</p></div>
+    <ol class="steps">
+      <li><h3>Collect the husks</h3><p>Husks come from durian sellers and processors that would otherwise discard them.</p></li>
+      <li><h3>Press the fiber</h3><p>Cleaned and dried husk fiber is pressed with an activated charcoal layer into a thin, breathable insole.</p></li>
+      <li><h3>Ship it light</h3><p>Pairs ship in recycled paper packaging with no plastic film.</p></li>
+    </ol>
+    <div class="compare"><table>
+      <thead><tr><th></th><th>DuriStep insole</th><th>Typical foam insole</th></tr></thead>
+      <tbody>
+        <tr><td>Main material</td><td>Durian husk fiber, activated charcoal</td><td>Foam or plastic</td></tr>
+        <tr><td>Odor control</td><td>Charcoal layer absorbs odor</td><td>Often needs added sprays</td></tr>
+        <tr><td>End of life</td><td>Biodegradable</td><td>Landfill</td></tr>
+        <tr><td>Packaging</td><td>Recycled paper</td><td>Plastic film</td></tr>
+      </tbody></table></div>
+    <p class="note">Brand concept for a course project. Product details are illustrative.</p>
+  </div></section>
+
+  <section class="block" id="reviews"><div class="wrap">
+    <div class="sec-h"><div><h2>What customers say</h2></div></div>
+    <div class="reviews">
+      <div class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><p>“Long days in sports shoes and no more smell by the evening. Good to know the insole is biodegradable.”</p><small>Minh Anh, student</small><span class="sample">Sample review</span></div>
+      <div class="review"><div class="stars" aria-label="5 out of 5">★★★★★</div><p>“The Office pair is thin enough for my leather shoes and stays comfortable through a full workday.”</p><small>Quang, office worker</small><span class="sample">Sample review</span></div>
+      <div class="review"><div class="stars" aria-label="4 out of 5">★★★★☆</div><p>“Bought the Trio set as a gift. The box is neat and the story behind it is a nice touch.”</p><small>Thu Ha, gift buyer</small><span class="sample">Sample review</span></div>
+    </div>
+    <p class="note">These three reviews are samples written for this demo store. Real customer reviews will replace them after launch.</p>
+    <div class="proof"><b>Proof we will publish</b><ul><li>Biodegradability lab test: planned before launch, result to be shown here.</li><li>Odor control lab test: planned before launch, result to be shown here.</li></ul></div>
+  </div></section>
+
+  <section class="block" id="faq" style="padding-top:0"><div class="wrap" style="max-width:860px">
+    <div class="sec-h"><div><h2>Help &amp; returns</h2></div></div>
+    <details><summary>How long does delivery take?</summary><p>Standard delivery takes 3–5 days. Express delivery within 2 hours is offered in selected urban areas. Orders over 199,000đ ship free on standard delivery.</p></details>
+    <details><summary>What is your return policy?</summary><p>Return unworn insoles in their original packaging within 30 days for a refund or exchange.</p></details>
+    <details><summary>How do I choose a size?</summary><p>Pick the size range that matches your shoe: 36–38, 39–41 or 42–44. Trim along the printed lines for a precise fit.</p></details>
+    <details><summary>Which payment methods do you accept?</summary><p>Cash on delivery, MoMo, ZaloPay, VNPay QR and Visa/Mastercard. The demo checkout does not charge any payment.</p></details>
+    <details><summary>Can I buy on Shopee, Lazada or TikTok Shop?</summary><p>DuriStep is planned for all three marketplaces. Store links will be added at launch.</p></details>
+  </div></section>
+
+  <section class="news" id="contact"><div class="wrap">
+    <div><h2>Join the green club</h2><p>Get early access to new insoles and 10% off your first order.</p></div>
+    <form id="newsForm"><label class="sr" for="nemail">Email address</label><input id="nemail" type="email" placeholder="Your email" required><button class="btn sun" type="submit">Sign up</button></form>
+  </div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><div class="logo foot" style="margin-bottom:10px"><svg viewBox="0 0 64 64" aria-hidden="true">
+<path d="M28.36 12.33 L32.00 4.50 L35.64 12.33 A20.0 20.0 0 0 1 38.68 13.15 L38.68 13.15 L45.75 8.18 L44.99 16.79 A20.0 20.0 0 0 1 47.21 19.01 L47.21 19.01 L55.82 18.25 L50.85 25.32 A20.0 20.0 0 0 1 51.67 28.36 L51.67 28.36 L59.50 32.00 L51.67 35.64 A20.0 20.0 0 0 1 50.85 38.68 L50.85 38.68 L55.82 45.75 L47.21 44.99 A20.0 20.0 0 0 1 44.99 47.21 L44.99 47.21 L45.75 55.82 L38.68 50.85 A20.0 20.0 0 0 1 35.64 51.67 L35.64 51.67 L32.00 59.50 L28.36 51.67 A20.0 20.0 0 0 1 25.32 50.85 L25.32 50.85 L18.25 55.82 L19.01 47.21 A20.0 20.0 0 0 1 16.79 44.99 L16.79 44.99 L8.18 45.75 L13.15 38.68 A20.0 20.0 0 0 1 12.33 35.64 L12.33 35.64 L4.50 32.00 L12.33 28.36 A20.0 20.0 0 0 1 13.15 25.32 L13.15 25.32 L8.18 18.25 L16.79 19.01 A20.0 20.0 0 0 1 19.01 16.79 L19.01 16.79 L18.25 8.18 L25.32 13.15 A20.0 20.0 0 0 1 28.36 12.33Z" fill="#8DA848" stroke="#4F6B2A" stroke-width="1.3" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="16.8" fill="#F6E9A8"/>
+<circle cx="32" cy="32" r="16.8" fill="none" stroke="#C9B24A" stroke-width=".8" stroke-dasharray="1.6 2.2"/>
+<g transform="translate(29.500 33.500) rotate(-16)"><path d="M0 -15 C6.800 -15 8.600 -9 7.800 -3.500 C7 1 4.600 3.200 4.800 8 C5 12.500 3.600 15 0 15 C-3.600 15 -5.200 12.500 -5 8 C-4.800 3.500 -7 1 -7.800 -3.500 C-8.800 -9 -6.800 -15 0 -15Z" fill="#1F4A2C"/>
+<g fill="#F6E9A8" opacity=".6"><circle cx="-2.400" cy="-8" r="1"/><circle cx="2.200" cy="-6" r="1"/><circle cx="-.8" cy="-2" r="1"/><circle cx="2.400" cy="1" r="1"/><circle cx="-1.400" cy="6" r="1"/><circle cx="1.400" cy="9" r="1"/></g></g>
+<path d="M37 23 C40.500 15 48 11.500 54.500 12.500 C54.500 19.500 48.500 26.500 38.500 27.500 Z" fill="#3F8F3A" stroke="#F6E9A8" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M39.500 25.800 C45 21.500 49.500 17.500 52.500 14.500" fill="none" stroke="#F6E9A8" stroke-width="1" stroke-linecap="round"/>
+</svg><span class="wm"><span class="n"><b>Duri</b><em>Step</em></span><small>Every step, greener</small></span></div><p>Turning durian husk into greener steps.</p></div>
+    <div><h4>Customer support</h4><ul><li>Live chat on this page</li><li>Hotline: 1900 0000 (demo)</li><li>support@duristep.example</li><li>Return policy · Privacy</li></ul></div>
+    <div><h4>Connect</h4><ul><li>Facebook · TikTok</li><li>Instagram · YouTube</li><li>Shopee · Lazada · TikTok Shop</li></ul></div>
+    <div><h4>Secure shopping</h4><ul><li>HTTPS encrypted pages</li><li>Cash on delivery available</li><li>No card data stored</li></ul></div>
+  </div>
+  <div class="fine"><span>© 2026 DuriStep. Hypothetical brand created for the E-commerce course (BUS1104E), Group 3.</span><span>Demo store: orders are not real.</span></div>
+</div></footer>
+
+<button class="chatbtn" id="chatBtn" aria-expanded="false" aria-controls="chat">Chat with us</button>
+<section class="chat" id="chat" hidden aria-label="Live chat">
+  <header><span>DuriStep support</span><button id="chatX" aria-label="Close chat">×</button></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><label class="sr" for="chatIn">Message</label><input id="chatIn" placeholder="Type your question" autocomplete="off"><button type="submit">Send</button></form>
+</section>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Shopping cart">
+  <header><h2>Your cart</h2><button class="modal-x btn ghost sm" data-action="close-cart">Close</button></header>
+  <div class="lines" id="lines"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const money=n=>n.toLocaleString('en-US')+'đ';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const FREE_SHIP=199000;
+const PRODUCTS=[
+ {id:'classic',name:'DuriStep Classic',type:'Sports',price:79000,sizes:['36-38','39-41','42-44'],fill:'#7a8f4f',edge:'#c79b2d',badge:'Best seller',why:"Sweat and bacteria build up fastest in shoes worn for hours. The husk fiber layer takes up sweat and the charcoal core absorbs odor, so there is less smell by the evening. The material is durian husk, so it replaces a foam or plastic insole without leaving plastic behind.",who:"Students and anyone who wears sneakers or sports shoes most of the day.",need:"Choose the size range that matches your shoe, trim along the printed lines, and wear it in clean, dry shoes. Let your shoes air out overnight for the best result.",desc:'The everyday insole. A durian husk fiber layer over a charcoal core keeps sports shoes fresh through long days.'},
+ {id:'sportplus',name:'DuriStep Sport+',type:'Sports',price:99000,sizes:['39-41','42-44'],fill:'#4d5d3a',edge:'#1f2a22',badge:'Extra cushion',why:"Running, gym and court shoes get hot and wet, and every step adds impact. The thicker fiber layer gives more cushion and more fiber to take up sweat, with the same charcoal odor control as the Classic.",who:"People who train several times a week or play sports in closed shoes.",need:"Available in 39-41 and 42-44. Check that your shoe has room for a thicker insole. If it feels tight, choose Classic or Slim instead.",desc:'Thicker fiber layer for running, gym and court shoes, with the same charcoal odor control.'},
+ {id:'office',name:'DuriStep Office',type:'Leather',price:89000,sizes:['39-41','42-44'],fill:'#8a6a3d',edge:'#4a3820',badge:'',why:"Leather and closed shoes trap heat and give sweat nowhere to go, and a thick insole makes them tight. The slim profile keeps the fit while the charcoal core handles odor through a full workday.",who:"Office workers who wear leather or closed shoes for eight hours or more.",need:"Available in 39-41 and 42-44. Take out the old insole first if the shoe is snug, then trim along the printed lines so the new one lies flat.",desc:'A slim profile that fits leather and closed shoes without making them tight.'},
+ {id:'slim',name:'DuriStep Slim',type:'Sneaker',price:85000,sizes:['36-38','39-41','42-44'],fill:'#9bb06a',edge:'#5d7a32',badge:'',why:"Canvas and fashion sneakers have very little space inside. A low-profile insole adds odor control without lifting your foot or changing how the shoe fits.",who:"People who wear canvas shoes or fashion sneakers every day.",need:"Take out the factory insole if it comes out, then trim along the printed lines. Pick the size range that matches your shoe.",desc:'Low-profile insole made for canvas and fashion sneakers.'},
+ {id:'boot',name:'DuriStep Boot',type:'Leather',price:95000,sizes:['36-38','39-41','42-44'],fill:'#5f4b32',edge:'#2a2013',badge:'',why:"Boots and work shoes cover the whole foot and are worn for long shifts. The longer, firmer insole supports the foot along its length and keeps the same charcoal odor control.",who:"People who wear boots or work shoes for long hours.",need:"Pick the size range for your boot, trim to fit, and check the boot has room for a firmer insole.",desc:'Longer, firmer insole for boots and work shoes.'},
+ {id:'trio',name:'DuriStep Trio Gift Set',type:'Gift set',price:199000,sizes:['36-38','39-41','42-44'],fill:'#e6c447',edge:'#7a8f4f',badge:'Save 38,000đ',why:"You pay 199,000đ for three Classic pairs instead of 237,000đ, which saves 38,000đ. It suits rotating between several pairs of shoes, and the recycled paper gift box makes it ready to give.",who:"Gift buyers, and anyone who owns more than one pair of shoes.",need:"Choose one size range for the whole set. Gift sets ship free.",desc:'Three Classic pairs in a recycled paper gift box. Ships free.'}
+];
+const TYPES=['Sports','Leather','Sneaker','Gift set'], SIZES=['36-38','39-41','42-44'];
+const PRICES=[['all','Any price',0,1e9],['u90','Under 90,000đ',0,89999],['m','90,000đ and up',90000,1e9]];
+
+function insole(fill,edge,dots=true){
+  return '<svg viewBox="0 0 110 60" role="img" aria-label="Insole illustration"><path d="M6 24C6 8 30 4 42 12 56 20 70 16 88 16 104 16 108 28 102 36 96 44 80 46 64 45 46 44 36 50 24 48 12 46 6 36 6 24Z" fill="'+fill+'" stroke="'+edge+'" stroke-width="4" stroke-linejoin="round"/>'+(dots?'<g fill="#000" opacity=".22"><circle cx="30" cy="26" r="2"/><circle cx="48" cy="30" r="2"/><circle cx="66" cy="28" r="2"/><circle cx="84" cy="27" r="2"/><circle cx="38" cy="38" r="2"/><circle cx="58" cy="38" r="2"/><circle cx="76" cy="36" r="2"/></g>':'')+'</svg>';
+}
+$('#heroArt').innerHTML=insole('#7a8f4f','#e6c447');
+
+/* state */
+let cart=store.get('ds_cart',[]), wish=store.get('ds_wish',[]), user=store.get('ds_user',null), orders=store.get('ds_orders',[]);
+const F={type:null,size:null,price:'all',wish:false,q:'',sort:'feat'};
+
+/* toast + overlays */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+let lastFocus=null;
+function openModal(html,cls=''){lastFocus=document.activeElement;const s=$('#scrim');s.hidden=false;s.innerHTML='<div class="modal '+cls+'" role="dialog" aria-modal="true">'+html+'</div>';const x=$('.x',s);if(x)x.focus();document.body.style.overflow='hidden';return s}
+function closeAll(){const s=$('#scrim');s.hidden=true;s.innerHTML='';$('#drawer').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#chat').hidden&&$('#scrim').hidden&&$('#drawer').hidden){toggleChat(false)}else closeAll()}});
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeAll()});
+
+/* filters + grid */
+function chipRow(el,items,cur,fn){el.innerHTML=items.map(([v,l])=>'<button class="chip" aria-pressed="'+(cur===v)+'" data-v="'+v+'">'+esc(l)+'</button>').join('');$$('.chip',el).forEach(b=>b.onclick=()=>{fn(b.dataset.v);render()})}
+function filtered(){
+  const pr=PRICES.find(p=>p[0]===F.price);
+  let r=PRODUCTS.filter(p=>(!F.type||p.type===F.type)&&(!F.size||p.sizes.includes(F.size))&&p.price>=pr[2]&&p.price<=pr[3]&&(!F.wish||wish.includes(p.id))&&(!F.q||(p.name+' '+p.type+' '+p.desc).toLowerCase().includes(F.q.toLowerCase())));
+  if(F.sort==='lo')r.sort((a,b)=>a.price-b.price);if(F.sort==='hi')r.sort((a,b)=>b.price-a.price);if(F.sort==='az')r.sort((a,b)=>a.name.localeCompare(b.name));
+  return r;
+}
+function render(){
+  chipRow($('#fType'),[['','All'],...TYPES.map(t=>[t,t])],F.type||'',v=>F.type=v||null);
+  chipRow($('#fSize'),[['','Any'],...SIZES.map(t=>[t,t])],F.size||'',v=>F.size=v||null);
+  chipRow($('#fPrice'),PRICES.map(p=>[p[0],p[1]]),F.price,v=>F.price=v);
+  $('#fWish').setAttribute('aria-pressed',F.wish);
+  const r=filtered();
+  const msg=r.length+(r.length===1?' product':' products')+(F.q?' for “'+F.q+'”':'');
+  $('#resCnt').textContent=msg;$('#resCnt2').textContent=msg;
+  $('#grid').innerHTML=r.length?r.map(p=>'<article class="card"><button class="im" data-open="'+p.id+'" aria-label="View '+esc(p.name)+'">'+insole(p.fill,p.edge)+(p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+'</button>'+
+    '<button class="heart" data-wish="'+p.id+'" aria-pressed="'+wish.includes(p.id)+'" aria-label="Add '+esc(p.name)+' to wishlist"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.700 7.700 3.700 4.500 7 4.500c2 0 3.400 1.100 5 3 1.600-1.900 3-3 5-3 3.300 0 5.300 3.200 4.200 6.600-1.700 4.800-9.200 9.400-9.200 9.400z"/></svg></button>'+
+    '<div class="bd"><h3>'+esc(p.name)+'</h3><div class="meta">'+esc(p.type)+' · Sizes '+p.sizes.join(', ')+'</div><div class="row"><span class="price">'+money(p.price)+'</span><button class="btn sm" data-open="'+p.id+'">Choose</button></div></div></article>').join('')
+    :'<div class="empty">No insoles match these filters. <button class="btn ghost sm" id="emptyReset" style="margin-left:8px">Clear filters</button></div>';
+  const er=$('#emptyReset');if(er)er.onclick=resetF;
+  updateBadges();
+}
+function resetF(){Object.assign(F,{type:null,size:null,price:'all',wish:false,q:''});$('#q').value='';render()}
+$('#fReset').onclick=resetF;
+$('#fWish').onclick=()=>{F.wish=!F.wish;render()};
+$('#sort').onchange=e=>{F.sort=e.target.value;render()};
+$('#hsearch').addEventListener('submit',e=>{e.preventDefault();F.q=$('#q').value.trim();render();$('#shop').scrollIntoView()});
+$('#q').addEventListener('input',e=>{F.q=e.target.value.trim();render()});
+$('#fToggle').onclick=e=>{const o=$('#filters').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+
+/* wishlist */
+function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];store.set('ds_wish',wish);render()}
+function updateBadges(){
+  const n=cart.reduce((a,c)=>a+c.qty,0);const cc=$('#cartCnt');cc.textContent=n||'';cc.dataset.n=n;
+  const w=$('#wishCnt');w.textContent=wish.length||'';w.dataset.n=wish.length;
+  $('#acctLabel').textContent=user?user.name.split(' ')[0]:'Log in';
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-open],[data-wish],[data-action]');if(!t)return;
+  if(t.dataset.open)openProduct(t.dataset.open);
+  else if(t.dataset.wish)toggleWish(t.dataset.wish);
+  else{const a=t.dataset.action;
+    if(a==='open-cart')openCart();else if(a==='close-cart')closeAll();
+    else if(a==='open-account')openAccount();
+    else if(a==='show-wish'){F.wish=true;render();$('#shop').scrollIntoView();toast(wish.length?'Showing your wishlist':'Your wishlist is empty. Tap the heart on a product.')}
+    else if(a==='checkout')openCheckout();
+  }
+});
+
+/* product modal */
+function openProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id);let size=p.sizes.includes('39-41')?'39-41':p.sizes[0],qty=1;
+  const s=openModal('<button class="x" aria-label="Close" data-close>×</button><div class="pd"><div class="pi">'+insole(p.fill,p.edge)+'</div><div class="pt"><div><span class="tag" style="margin:0">'+esc(p.type)+'</span></div><h2>'+esc(p.name)+'</h2><div class="price">'+money(p.price)+'</div><p style="color:var(--mut)">'+esc(p.desc)+'</p>'+
+   '<div class="more"><h3>Why this insole</h3><p>'+esc(p.why)+'</p><h3>Who it is for</h3><p>'+esc(p.who)+'</p><h3>What you need to know</h3><p>'+esc(p.need)+'</p><p class="fine">Unworn pairs in the original packaging can be returned within 30 days. Product details are illustrative for this demo.</p></div>'+
+   '<div><div class="legend" style="margin-bottom:6px">Size</div><div class="chips" id="pSize"></div></div>'+
+   '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="qm" aria-label="Decrease quantity">−</button><span id="qv" aria-live="polite">1</span><button id="qp" aria-label="Increase quantity">+</button></div><button class="btn" id="addBtn" style="flex:1">Add to cart</button></div>'+
+   '<div><div class="legend" style="margin-bottom:6px">Also planned on</div><div class="mk"><span style="background:#ee4d2d">Shopee</span><span style="background:#0f146d">Lazada</span><span style="background:#222">TikTok Shop</span></div><p class="note" style="margin-top:6px">Marketplace links are added at launch.</p></div></div></div>');
+  $('[data-close]',s).onclick=closeAll;
+  const sz=()=>{const el=$('#pSize',s);el.innerHTML=p.sizes.map(v=>'<button class="chip" aria-pressed="'+(v===size)+'" data-s="'+v+'">'+v+'</button>').join('');$$('[data-s]',el).forEach(b=>b.onclick=()=>{size=b.dataset.s;sz()})};sz();
+  $('#qm',s).onclick=()=>{qty=Math.max(1,qty-1);$('#qv',s).textContent=qty};
+  $('#qp',s).onclick=()=>{qty=Math.min(10,qty+1);$('#qv',s).textContent=qty};
+  $('#addBtn',s).onclick=()=>{addToCart(p.id,size,qty);closeAll();openCart()};
+}
+
+/* cart */
+function addToCart(id,size,qty){const l=cart.find(c=>c.id===id&&c.size===size);if(l)l.qty=Math.min(10,l.qty+qty);else cart.push({id,size,qty});store.set('ds_cart',cart);updateBadges();toast('Added to cart')}
+function totals(deliv='std'){
+  const sub=cart.reduce((a,c)=>a+PRODUCTS.find(p=>p.id===c.id).price*c.qty,0);
+  let ship=0;if(cart.length){ship=deliv==='exp'?45000:(sub>=FREE_SHIP?0:25000)}
+  return {sub,ship,total:sub+ship};
+}
+function openCart(){lastFocus=document.activeElement;$('#scrim').hidden=false;$('#scrim').innerHTML='';$('#drawer').hidden=false;document.body.style.overflow='hidden';drawCart();const b=$('[data-action="close-cart"]');if(b)b.focus()}
+function drawCart(){
+  const L=$('#lines'),Fo=$('#cartFoot');
+  if(!cart.length){L.innerHTML='<div class="empty" style="margin-top:16px">Your cart is empty.</div>';Fo.innerHTML='<a class="btn" href="#shop" data-action="close-cart">Browse insoles</a>';updateBadges();return}
+  L.innerHTML=cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);return '<div class="line"><div class="th">'+insole(p.fill,p.edge,false)+'</div><div><b>'+esc(p.name)+'</b><small>Size '+c.size+' · '+money(p.price)+'</small><div class="qty" style="margin-top:6px"><button data-q="'+i+'" data-d="-1" aria-label="Decrease">−</button><span>'+c.qty+'</span><button data-q="'+i+'" data-d="1" aria-label="Increase">+</button></div></div><div style="text-align:right"><b class="price" style="font-size:16px">'+money(p.price*c.qty)+'</b><br><button class="rm" data-rm="'+i+'">Remove</button></div></div>'}).join('');
+  const t=totals();const left=Math.max(0,FREE_SHIP-t.sub);
+  Fo.innerHTML='<div><div class="bar-ship" aria-hidden="true"><i style="width:'+Math.min(100,t.sub/FREE_SHIP*100)+'%"></i></div><p class="note" style="margin-top:6px">'+(left?'Add '+money(left)+' more for free shipping':'You have free standard shipping')+'</p></div>'+
+   '<div class="sum" style="margin:0"><div class="r"><span>Subtotal</span><span>'+money(t.sub)+'</span></div><div class="r"><span>Shipping</span><span>'+(t.ship?money(t.ship):'Free')+'</span></div><div class="r t"><span>Total</span><span>'+money(t.total)+'</span></div></div><button class="btn sun" data-action="checkout">Checkout</button>';
+  updateBadges();
+}
+$('#lines').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const c=cart[+q.dataset.q];c.qty+=+q.dataset.d;if(c.qty<1)cart.splice(+q.dataset.q,1);if(c&&c.qty>10)c.qty=10}
+  else if(r){cart.splice(+r.dataset.rm,1)}else return;
+  store.set('ds_cart',cart);drawCart();
+});
+
+/* checkout */
+function openCheckout(){
+  if(!cart.length)return;
+  $('#drawer').hidden=true;
+  const u=user||{};
+  const s=openModal('<button class="x" aria-label="Close" data-close>×</button><form class="pad" id="coForm" novalidate><h2>Checkout</h2><p class="note" style="margin:0 0 16px">Demo checkout. No payment is taken and nothing is shipped.</p>'+
+   '<div class="two"><div class="field"><label for="cn">Full name</label><input id="cn" autocomplete="name" value="'+esc(u.name||'')+'"><div class="err" id="e_cn"></div></div><div class="field"><label for="cp">Phone</label><input id="cp" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"><div class="err" id="e_cp"></div></div></div>'+
+   '<div class="field"><label for="ca">Street address</label><input id="ca" autocomplete="street-address"><div class="err" id="e_ca"></div></div>'+
+   '<div class="two"><div class="field"><label for="cc">City / province</label><input id="cc" autocomplete="address-level1" value="Ho Chi Minh City"><div class="err" id="e_cc"></div></div><div class="field"><label for="ce">Email (optional)</label><input id="ce" type="email" autocomplete="email" value="'+esc(u.email||'')+'"></div></div>'+
+   '<div class="legend" style="margin-bottom:6px">Delivery</div><div class="opts" id="dOpts"><label class="opt"><input type="radio" name="dl" value="std" checked><span>Standard, 3–5 days<small>Free over 199,000đ, otherwise 25,000đ</small></span></label><label class="opt"><input type="radio" name="dl" value="exp"><span>Express, within 2 hours<small>45,000đ, selected urban areas</small></span></label></div>'+
+   '<div class="field"><label for="car">Carrier</label><select id="car"><option>GHN</option><option>GHTK</option><option>Viettel Post</option></select></div>'+
+   '<div class="legend" style="margin-bottom:6px">Payment</div><div class="opts"><label class="opt"><input type="radio" name="pm" value="COD" checked><span>Cash on delivery</span></label><label class="opt"><input type="radio" name="pm" value="MoMo"><span>MoMo wallet</span></label><label class="opt"><input type="radio" name="pm" value="ZaloPay"><span>ZaloPay</span></label><label class="opt"><input type="radio" name="pm" value="VNPay QR"><span>VNPay QR</span></label><label class="opt"><input type="radio" name="pm" value="Card"><span>Visa / Mastercard<small>Card details are not collected in this demo</small></span></label></div>'+
+   '<div class="sum" id="coSum"></div><button class="btn sun" type="submit" style="width:100%">Place demo order</button></form>');
+  $('[data-close]',s).onclick=closeAll;
+  const sum=()=>{const d=$('input[name=dl]:checked',s).value,t=totals(d);$('#coSum',s).innerHTML=cart.map(c=>{const p=PRODUCTS.find(x=>x.id===c.id);return '<div class="r"><span>'+esc(p.name)+' ('+c.size+') × '+c.qty+'</span><span>'+money(p.price*c.qty)+'</span></div>'}).join('')+'<div class="r"><span>Shipping</span><span>'+(t.ship?money(t.ship):'Free')+'</span></div><div class="r t"><span>Total</span><span>'+money(t.total)+'</span></div>'};
+  sum();$$('input[name=dl]',s).forEach(r=>r.onchange=sum);
+  $('#coForm',s).addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;const set=(id,m)=>{$('#e_'+id,s).textContent=m;if(m)ok=false};
+    set('cn',$('#cn',s).value.trim().length<2?'Enter your full name.':'');
+    set('cp',/^(0|\+84)\d{9,10}$/.test($('#cp',s).value.replace(/[\s.-]/g,''))?'':'Enter a valid phone number, for example 0901234567.');
+    set('ca',$('#ca',s).value.trim().length<5?'Enter your street address.':'');
+    set('cc',$('#cc',s).value.trim()?'':'Enter your city or province.');
+    if(!ok){const f=$$('.err',s).find(x=>x.textContent);if(f)f.previousElementSibling.focus();return}
+    const d=$('input[name=dl]:checked',s).value,t=totals(d),code='DS'+String(Date.now()).slice(-6);
+    const order={code,date:new Date().toLocaleDateString('en-GB'),total:t.total,items:cart.reduce((a,c)=>a+c.qty,0),pay:$('input[name=pm]:checked',s).value,carrier:$('#car',s).value};
+    orders=[order,...orders].slice(0,10);store.set('ds_orders',orders);cart=[];store.set('ds_cart',cart);updateBadges();
+    $('.modal',$('#scrim')).innerHTML='<button class="x" aria-label="Close" data-close>×</button><div class="ok-box"><div class="tick" aria-hidden="true">✓</div><h2>Thank you, order placed</h2><p style="margin:10px 0;color:var(--mut)">Order code <b>'+code+'</b><br>'+money(t.total)+' · '+esc(order.pay)+' · '+esc(order.carrier)+'</p><p class="note">This is a demo order for a hypothetical brand. Nothing was charged or shipped.</p><button class="btn" id="doneBtn" style="margin-top:16px">Continue shopping</button></div>';
+    $('[data-close]',$('#scrim')).onclick=closeAll;$('#doneBtn').onclick=closeAll;
+  });
+}
+
+/* account (demo: name and email only, no password stored) */
+function openAccount(){
+  if(user){
+    const s=openModal('<button class="x" aria-label="Close" data-close>×</button><div class="pad"><h2>Hello, '+esc(user.name)+'</h2><p style="color:var(--mut)">'+esc(user.email)+'</p><p class="note">Wishlist: '+wish.length+' saved · Cart: '+cart.reduce((a,c)=>a+c.qty,0)+' items</p><h3 style="margin:18px 0 4px;font-size:18px">My orders</h3><div class="orders">'+(orders.length?orders.map(o=>'<div><b>'+o.code+'</b> · '+o.date+'<br>'+o.items+' item(s) · '+money(o.total)+' · '+esc(o.pay)+'</div>').join(''):'<div>No orders yet.</div>')+'</div><button class="btn ghost" id="lo" style="margin-top:18px">Log out</button></div>','narrow');
+    $('[data-close]',s).onclick=closeAll;$('#lo',s).onclick=()=>{user=null;store.set('ds_user',null);updateBadges();closeAll();toast('Logged out')};return;
+  }
+  let mode='in';
+  const s=openModal('<button class="x" aria-label="Close" data-close>×</button><div class="pad"><h2>Your account</h2><p class="note" style="margin:0 0 14px">Demo account. Details stay in this browser only and no password is stored.</p><div class="tabs"><button class="chip" id="tIn" aria-pressed="true">Log in</button><button class="chip" id="tUp" aria-pressed="false">Register</button></div><form id="acForm" novalidate><div class="field" id="nameF" hidden><label for="an">Full name</label><input id="an" autocomplete="name"><div class="err" id="e_an"></div></div><div class="field"><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"><div class="err" id="e_ae"></div></div><div class="field"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><div class="err" id="e_ap"></div></div><button class="btn" type="submit" style="width:100%" id="acGo">Log in</button></form></div>','narrow');
+  $('[data-close]',s).onclick=closeAll;
+  const sw=m=>{mode=m;$('#tIn',s).setAttribute('aria-pressed',m==='in');$('#tUp',s).setAttribute('aria-pressed',m==='up');$('#nameF',s).hidden=m==='in';$('#acGo',s).textContent=m==='in'?'Log in':'Create account'};
+  $('#tIn',s).onclick=()=>sw('in');$('#tUp',s).onclick=()=>sw('up');
+  $('#acForm',s).addEventListener('submit',e=>{e.preventDefault();let ok=true;const set=(id,m)=>{$('#e_'+id,s).textContent=m;if(m)ok=false};
+    const em=$('#ae',s).value.trim(),nm=$('#an',s).value.trim();
+    if(mode==='up')set('an',nm.length<2?'Enter your name.':'');
+    set('ae',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'':'Enter a valid email address.');
+    set('ap',$('#ap',s).value.length<6?'Use at least 6 characters.':'');
+    if(!ok)return;
+    user={name:mode==='up'?nm:(em.split('@')[0]),email:em};store.set('ds_user',user);updateBadges();closeAll();toast('Welcome, '+user.name+'!');
+  });
+}
+
+/* newsletter */
+$('#newsForm').addEventListener('submit',e=>{e.preventDefault();$('#nemail').value='';toast('Thanks for joining the green club (demo)')});
+
+/* theme */
+$('#themeBtn').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=dark?'light':'dark'};
+
+/* chat */
+const KB=[[/ship|deliver|giao|free/i,'Orders over 199,000đ ship free on standard delivery (3–5 days). Express within 2 hours is 45,000đ in selected urban areas.'],
+ [/return|refund|exchange|đổi/i,'You can return unworn insoles in their original packaging within 30 days for a refund or exchange.'],
+ [/size|fit|trim/i,'Insoles come in 36–38, 39–41 and 42–44. Trim along the printed lines for an exact fit.'],
+ [/material|durian|charcoal|made|green|biodegrad/i,'DuriStep insoles are pressed from durian husk fiber with an activated charcoal layer. There is no foam or plastic base, and the insole is biodegradable.'],
+ [/pay|momo|zalo|vnpay|card|cod/i,'We accept cash on delivery, MoMo, ZaloPay, VNPay QR and Visa/Mastercard. This demo does not charge anything.']];
+const QUICK=['Shipping','Returns','Sizing','Materials'];
+function say(t,c){const m=document.createElement('div');m.className='m '+c;m.textContent=t;$('#msgs').appendChild(m);$('#msgs').scrollTop=1e5}
+function toggleChat(o){$('#chat').hidden=!o;$('#chatBtn').setAttribute('aria-expanded',o);if(o){if(!$('#msgs').children.length)say('Hi! I can help with shipping, returns, sizing and materials. What would you like to know?','b');$('#chatIn').focus()}}
+$('#chatBtn').onclick=()=>toggleChat($('#chat').hidden);$('#chatX').onclick=()=>toggleChat(false);
+$('#quick').innerHTML=QUICK.map(q=>'<button class="chip" type="button">'+q+'</button>').join('');
+function ask(t){say(t,'u');const h=KB.find(k=>k[0].test(t));setTimeout(()=>say(h?h[1]:'Thanks for your message. A team member will reply during business hours (demo chat).','b'),350)}
+$$('#quick .chip').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;$('#chatIn').value='';ask(v)});
+
+render();
+})();
+</script>
+
+</body></html>
